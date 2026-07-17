@@ -1,0 +1,42 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="brand">
+      <h1>PropertyMngt</h1>
+      <p>Manage your properties with ease</p>
+    </div>
+
+    <form class="auth-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Email</label>
+        <input 
+          type="email" 
+          placeholder="you@example.com"
+          formControlName="email" />
+        <span class="error" 
+          *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.invalid">
+          Enter a valid email
+        </span>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input 
+          type="password" 
+          placeholder="Enter your password"
+          formControlName="password" />
+        <span class="error"
+          *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
+          Minimum 6 characters
+        </span>
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="loginForm.invalid">
+        Login
+      </button>
+    </form>
+
+    <p class="switch-link">
+      Don't have an account? <span>Sign up</span>
+    </p>
+  </div>
+</div>

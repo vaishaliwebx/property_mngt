@@ -1,0 +1,49 @@
+<div class="bookings-container">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <button class="back-btn" (click)="goHome()">← Home</button>
+    <h1>My Bookings</h1>
+    <button class="profile-btn" (click)="goToProfile()">👤</button>
+  </div>
+
+  <!-- Bookings List -->
+  <div class="bookings-list">
+    <div *ngFor="let booking of bookings" class="booking-card">
+
+      <div class="card-top">
+        <div>
+          <p class="service-name">{{ booking.service }}</p>
+          <p class="category">{{ booking.category }}</p>
+        </div>
+        <span class="status-chip" [ngClass]="getStatusColor(booking.status)">
+          {{ booking.status }}
+        </span>
+      </div>
+
+      <div class="card-details">
+        <div class="detail-row">
+          <span>📅</span>
+          <p>{{ booking.date }} · {{ booking.slot }}</p>
+        </div>
+        <div class="detail-row">
+          <span>🔧</span>
+          <p>{{ booking.technician }}</p>
+        </div>
+        <div class="detail-row">
+          <span>🪪</span>
+          <p>{{ booking.id }}</p>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <p class="price">₹{{ booking.price }}</p>
+        <div class="progress-bar" *ngIf="booking.status === 'In Progress'">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

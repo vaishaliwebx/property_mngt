@@ -1,0 +1,226 @@
+.slots-container {
+  min-height: 100vh;
+  background: #f7f7f7;
+  padding-bottom: 120px;
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: white;
+    border-bottom: 0.5px solid #e0e0e0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: #F15C22;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+  }
+
+  .section {
+    padding: 24px;
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0 0 16px;
+    }
+
+    .dates-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+
+      .date-card {
+        min-width: 60px;
+        background: white;
+        border: 0.5px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 12px 8px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        flex-shrink: 0;
+
+        &.active {
+          background: #F15C22;
+          border-color: #F15C22;
+          color: white;
+
+          p { color: white; }
+        }
+
+        .day {
+          font-size: 11px;
+          color: #888;
+          margin: 0 0 4px;
+          text-transform: uppercase;
+        }
+
+        .num {
+          font-size: 20px;
+          font-weight: 600;
+          color: #1a1a1a;
+          margin: 0 0 2px;
+        }
+
+        .month {
+          font-size: 11px;
+          color: #888;
+          margin: 0;
+        }
+      }
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+
+      .slot-card {
+        background: white;
+        border: 0.5px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 14px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+
+        p {
+          font-size: 13px;
+          font-weight: 500;
+          color: #1a1a1a;
+          margin: 0;
+        }
+
+        span {
+          font-size: 11px;
+          color: #e53935;
+          margin-top: 4px;
+          display: block;
+        }
+
+        &.active {
+          background: #F15C22;
+          border-color: #F15C22;
+
+          p { color: white; }
+        }
+
+        &.unavailable {
+          background: #f5f5f5;
+          cursor: not-allowed;
+          opacity: 0.6;
+        }
+      }
+    }
+
+    .technician-card {
+      background: white;
+      border: 0.5px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+
+      .tech-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #F15C22;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+
+      .tech-info {
+        .tech-name {
+          font-size: 15px;
+          font-weight: 500;
+          color: #1a1a1a;
+          margin: 0 0 4px;
+        }
+
+        .tech-meta {
+          font-size: 12px;
+          color: #888;
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  .booking-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 0.5px solid #e0e0e0;
+    padding: 16px 24px;
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+
+      p {
+        font-size: 14px;
+        color: #888;
+        margin: 0;
+      }
+
+      .total-amount {
+        font-size: 20px;
+        font-weight: 600;
+        color: #F15C22;
+      }
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      background: #F15C22;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(241, 92, 34, 0.25);
+
+      &:hover {
+        background: #d94e1a;
+      }
+
+      &:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+    }
+  }
+}

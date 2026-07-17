@@ -1,0 +1,90 @@
+<div class="home-container">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>PropertyMngt</h1>
+    <div class="nav-actions">
+      <button class="cart-btn" (click)="goToCart()">
+        🛒
+        <span *ngIf="(cart$ | async)!.length > 0" class="cart-count">
+          {{ (cart$ | async)!.length }}
+        </span>
+      </button>
+      <button class="profile-btn" (click)="goToProfile()">👤</button>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="search-bar">
+    <input
+      type="text"
+      placeholder="Search services..."
+      (input)="onSearch($event)" />
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h2>What service do you need today?</h2>
+    <p>Professional home services at your doorstep</p>
+  </div>
+
+  <!-- Categories -->
+  <div class="section">
+    <p class="section-title">Categories</p>
+    <div class="categories-row">
+      <div
+        *ngFor="let cat of categories"
+        class="category-chip"
+        [class.active]="selectedCategory.id === cat.id"
+        (click)="selectCategory(cat)">
+        <span>{{ cat.icon }}</span>
+        <span>{{ cat.name }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services for selected category -->
+  <div class="section">
+    <p class="section-title">{{ selectedCategory.name }} Services</p>
+    <div *ngIf="filteredServices.length === 0" class="no-results">
+      <p>No services found for "{{ searchQuery }}"</p>
+    </div>
+    <div class="services-grid">
+      <div *ngFor="let item of filteredServices" class="service-card">
+        <div class="card-top">
+          <p class="item-name">{{ item.name }}</p>
+          <p class="item-duration">⏱ {{ item.duration }}</p>
+        </div>
+        <p class="item-price">₹{{ item.price }}</p>
+        <button
+          class="btn-add"
+          [class.added]="isInCart(item.id)"
+          (click)="addToCart(item)">
+          {{ isInCart(item.id) ? '✓ Remove' : 'Add to Cart' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service Packages — separate section, real detail pages -->
+  <div class="section">
+    <p class="section-title">Service Packages</p>
+    <div class="packages-scroll">
+      <div
+        *ngFor="let pkg of servicePackages"
+        class="package-card-mini"
+        (click)="viewPackage(pkg.id)">
+        <div class="card-top">
+          <p class="item-name">{{ pkg.name }}</p>
+          <p class="item-duration">⏱ {{ pkg.duration }}</p>
+        </div>
+        <p class="item-price">₹{{ pkg.price }}</p>
+        <button class="btn-view-more">
+          View More →
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

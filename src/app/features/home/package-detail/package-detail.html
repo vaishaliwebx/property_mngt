@@ -1,0 +1,86 @@
+<div class="detail-container" *ngIf="package">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <button class="back-btn" (click)="goBack()">← Back</button>
+    <h1>Package Details</h1>
+    <div></div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-icon">📦</div>
+    <h2>{{ package.name }}</h2>
+    <p>{{ package.description }}</p>
+  </div>
+
+  <!-- Meta -->
+  <div class="meta-row">
+    <div class="meta-card">
+      <p class="meta-label">Duration</p>
+      <p class="meta-value">⏱ {{ package.duration }}</p>
+    </div>
+    <div class="meta-card">
+      <p class="meta-label">Price</p>
+      <p class="meta-value price">₹{{ package.price }}</p>
+    </div>
+  </div>
+
+  <!-- Included Services -->
+  <div class="section">
+    <p class="section-title">What's Included</p>
+    <div class="includes-list">
+      <div *ngFor="let service of package.includes" class="include-item">
+        <span class="check">✓</span>
+        <p>{{ service }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why choose -->
+  <div class="section">
+    <p class="section-title">Why Choose This Package?</p>
+    <div class="benefits-list">
+      <div class="benefit-item">
+        <span>🛡️</span>
+        <p>100% satisfaction guaranteed</p>
+      </div>
+      <div class="benefit-item">
+        <span>👨‍🔧</span>
+        <p>Verified & trained technicians</p>
+      </div>
+      <div class="benefit-item">
+        <span>📅</span>
+        <p>Flexible scheduling</p>
+      </div>
+      <div class="benefit-item">
+        <span>💰</span>
+        <p>Save up to 30% vs individual services</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="detail-footer">
+    <div class="price-row">
+      <div>
+        <p class="footer-label">Total Price</p>
+        <p class="footer-price">₹{{ package.price }}</p>
+      </div>
+      <p class="footer-duration">⏱ {{ package.duration }}</p>
+    </div>
+    <button
+      class="btn-primary"
+      [class.added]="isInCart()"
+      (click)="addToCart()">
+      {{ isInCart() ? '✓ Remove from Cart' : 'Add to Cart' }}
+    </button>
+  </div>
+
+</div>
+
+<!-- Not found -->
+<div class="not-found" *ngIf="!package">
+  <p>Package not found</p>
+  <button (click)="goBack()">Go Back</button>
+</div>

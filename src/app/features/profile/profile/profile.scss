@@ -1,0 +1,218 @@
+.profile-container {
+  min-height: 100vh;
+  background: #f7f7f7;
+  padding-bottom: 40px;
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: white;
+    border-bottom: 0.5px solid #e0e0e0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0;
+    }
+
+    .back-btn {
+      background: none;
+      border: none;
+      color: #F15C22;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+  }
+
+  .profile-hero {
+    background: linear-gradient(135deg, #F15C22 0%, #ff8c5a 100%);
+    padding: 32px 24px;
+    text-align: center;
+    color: white;
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 600;
+      margin: 0 auto 14px;
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    p {
+      font-size: 13px;
+      opacity: 0.85;
+      margin: 0;
+    }
+  }
+
+  .section {
+    padding: 20px 24px 0;
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0 0 12px;
+    }
+
+    .details-card {
+      background: white;
+      border: 0.5px solid #e0e0e0;
+      border-radius: 16px;
+      overflow: hidden;
+
+      .detail-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 16px;
+        border-bottom: 0.5px solid #f5f5f5;
+
+        &:last-child { border-bottom: none; }
+
+        .label {
+          font-size: 13px;
+          color: #888;
+          margin: 0;
+        }
+
+        .value {
+          font-size: 13px;
+          font-weight: 500;
+          color: #1a1a1a;
+          margin: 0;
+        }
+      }
+    }
+
+    .empty-state {
+      background: white;
+      border: 0.5px solid #e0e0e0;
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+    }
+
+    .properties-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+
+      .property-card {
+        background: white;
+        border: 0.5px solid #e0e0e0;
+        border-radius: 16px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .prop-icon { font-size: 24px; }
+
+        .prop-info {
+          .prop-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a1a1a;
+            margin: 0 0 2px;
+          }
+
+          .prop-address {
+            font-size: 12px;
+            color: #888;
+            margin: 0 0 6px;
+          }
+
+          .prop-type {
+            font-size: 11px;
+            padding: 2px 10px;
+            background: #fff5f0;
+            color: #F15C22;
+            border-radius: 20px;
+            font-weight: 500;
+            text-transform: capitalize;
+          }
+        }
+      }
+    }
+
+    .actions-list {
+      background: white;
+      border: 0.5px solid #e0e0e0;
+      border-radius: 16px;
+      overflow: hidden;
+
+      .action-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        background: none;
+        border: none;
+        border-bottom: 0.5px solid #f5f5f5;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.2s;
+
+        &:last-child { border-bottom: none; }
+
+        &:hover { background: #fff5f0; }
+
+        span:first-child { font-size: 18px; }
+
+        p {
+          flex: 1;
+          font-size: 14px;
+          color: #1a1a1a;
+          margin: 0;
+        }
+
+        span:last-child {
+          color: #888;
+          font-size: 16px;
+        }
+      }
+    }
+
+    .btn-logout {
+      width: 100%;
+      padding: 12px;
+      background: white;
+      border: 0.5px solid #e53935;
+      border-radius: 10px;
+      color: #e53935;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 8px;
+
+      &:hover {
+        background: #e53935;
+        color: white;
+      }
+    }
+  }
+}

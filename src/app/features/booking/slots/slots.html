@@ -1,0 +1,68 @@
+<div class="slots-container">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <button class="back-btn" (click)="goBack()">← Back</button>
+    <h1>Select Slot</h1>
+    <div></div>
+  </div>
+
+  <!-- Date Picker -->
+  <div class="section">
+    <p class="section-title">Select Date</p>
+    <div class="dates-row">
+      <div
+        *ngFor="let date of dates"
+        class="date-card"
+        [class.active]="selectedDate?.getDate() === date.getDate()"
+        (click)="selectDate(date)">
+        <p class="day">{{ getDayName(date) }}</p>
+        <p class="num">{{ getDateNum(date) }}</p>
+        <p class="month">{{ getMonth(date) }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Time Slots -->
+  <div class="section" *ngIf="selectedDate">
+    <p class="section-title">Select Time</p>
+    <div class="slots-grid">
+      <div
+        *ngFor="let slot of timeSlots"
+        class="slot-card"
+        [class.active]="selectedSlot?.id === slot.id"
+        [class.unavailable]="!slot.available"
+        (click)="selectSlot(slot)">
+        <p>{{ slot.time }}</p>
+        <span *ngIf="!slot.available">Unavailable</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Technician Assigned -->
+  <div class="section" *ngIf="assignedTechnician">
+    <p class="section-title">Assigned Technician</p>
+    <div class="technician-card">
+      <div class="tech-avatar">{{ assignedTechnician.name[0] }}</div>
+      <div class="tech-info">
+        <p class="tech-name">{{ assignedTechnician.name }}</p>
+        <p class="tech-meta">⭐ {{ assignedTechnician.rating }} · {{ assignedTechnician.jobs }} jobs done</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="booking-footer">
+    <div class="total-row">
+      <p>Total</p>
+      <p class="total-amount">₹{{ getTotal() }}</p>
+    </div>
+    <button
+      class="btn-primary"
+      [disabled]="!selectedDate || !selectedSlot"
+      (click)="confirmBooking()">
+      Confirm Booking
+    </button>
+  </div>
+
+</div>

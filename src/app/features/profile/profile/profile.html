@@ -1,0 +1,72 @@
+<div class="profile-container">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <button class="back-btn" (click)="goToHome()">← Home</button>
+    <h1>Profile</h1>
+    <div></div>
+  </div>
+
+  <!-- User Info -->
+  <div class="profile-hero">
+    <div class="avatar">{{ user.name[0] }}</div>
+    <h2>{{ user.name }}</h2>
+    <p>{{ user.email }}</p>
+  </div>
+
+  <!-- Details -->
+  <div class="section">
+    <p class="section-title">Account Details</p>
+    <div class="details-card">
+      <div class="detail-row">
+        <p class="label">Phone</p>
+        <p class="value">{{ user.phone }}</p>
+      </div>
+      <div class="detail-row">
+        <p class="label">Member Since</p>
+        <p class="value">{{ user.joined }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Properties -->
+  <div class="section">
+    <p class="section-title">My Properties</p>
+    <div *ngIf="properties.length === 0" class="empty-state">
+      <p>No properties added yet</p>
+    </div>
+    <div class="properties-list">
+      <div *ngFor="let prop of properties" class="property-card">
+        <div class="prop-icon">🏠</div>
+        <div class="prop-info">
+          <p class="prop-name">{{ prop.name }}</p>
+          <p class="prop-address">{{ prop.address }}</p>
+          <span class="prop-type">{{ prop.type }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="section">
+    <p class="section-title">Quick Actions</p>
+    <div class="actions-list">
+      <button class="action-row" (click)="goToBookings()">
+        <span>📋</span>
+        <p>My Bookings</p>
+        <span>→</span>
+      </button>
+      <button class="action-row" (click)="goToHome()">
+        <span>🏠</span>
+        <p>Browse Services</p>
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Logout -->
+  <div class="section">
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+
+</div>

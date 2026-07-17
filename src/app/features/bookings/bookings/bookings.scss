@@ -1,0 +1,149 @@
+.bookings-container {
+  min-height: 100vh;
+  background: #f7f7f7;
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: white;
+    border-bottom: 0.5px solid #e0e0e0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    h1 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin: 0;
+    }
+
+    .back-btn, .profile-btn {
+      background: none;
+      border: none;
+      color: #F15C22;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .profile-btn {
+      font-size: 20px;
+    }
+  }
+
+  .bookings-list {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    .booking-card {
+      background: white;
+      border: 0.5px solid #e0e0e0;
+      border-radius: 16px;
+      padding: 16px;
+      transition: box-shadow 0.2s;
+
+      &:hover {
+        box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      }
+
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 14px;
+
+        .service-name {
+          font-size: 16px;
+          font-weight: 600;
+          color: #1a1a1a;
+          margin: 0 0 4px;
+        }
+
+        .category {
+          font-size: 12px;
+          color: #888;
+          margin: 0;
+        }
+
+        .status-chip {
+          font-size: 11px;
+          padding: 4px 12px;
+          border-radius: 20px;
+          font-weight: 500;
+          flex-shrink: 0;
+
+          &.status-completed {
+            background: #e8f5e9;
+            color: #2e7d32;
+          }
+
+          &.status-inprogress {
+            background: #fff5f0;
+            color: #F15C22;
+          }
+
+          &.status-scheduled {
+            background: #e3f2fd;
+            color: #1565c0;
+          }
+        }
+      }
+
+      .card-details {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 14px;
+
+        .detail-row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+
+          span { font-size: 14px; }
+
+          p {
+            font-size: 13px;
+            color: #555;
+            margin: 0;
+          }
+        }
+      }
+
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 12px;
+        border-top: 0.5px solid #f5f5f5;
+
+        .price {
+          font-size: 18px;
+          font-weight: 600;
+          color: #F15C22;
+          margin: 0;
+        }
+
+        .progress-bar {
+          width: 120px;
+          height: 4px;
+          background: #f0e0d8;
+          border-radius: 4px;
+          overflow: hidden;
+
+          .progress-fill {
+            width: 60%;
+            height: 100%;
+            background: #F15C22;
+            border-radius: 4px;
+          }
+        }
+      }
+    }
+  }
+}

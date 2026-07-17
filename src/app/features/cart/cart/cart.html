@@ -1,0 +1,70 @@
+<div class="cart-container">
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <button class="back-btn" (click)="goBack()">← Back</button>
+    <h1>My Cart</h1>
+    <div></div>
+  </div>
+
+  <!-- Empty Cart -->
+  <div class="empty-cart" *ngIf="(cart$ | async)!.length === 0">
+    <p>🛒</p>
+    <h3>Your cart is empty</h3>
+    <p>Add services from the home page</p>
+    <button class="btn-primary" (click)="goBack()">Browse Services</button>
+  </div>
+
+  <!-- Cart Items -->
+  <div class="cart-content" *ngIf="(cart$ | async)!.length > 0">
+
+    <div class="section">
+      <p class="section-title">Selected Services</p>
+      <div class="cart-items">
+        <div *ngFor="let item of cart$ | async" class="cart-item">
+          <div class="item-info">
+            <p class="item-name">{{ item.name }}</p>
+            <p class="item-duration">⏱ {{ item.duration }}</p>
+          </div>
+          <div class="item-right">
+            <p class="item-price">₹{{ item.price }}</p>
+            <button class="btn-remove" (click)="removeItem(item.id)">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Select Property -->
+    <div class="section">
+      <p class="section-title">Select Property</p>
+      <div *ngIf="properties.length === 0" class="no-property">
+        <p>No properties added yet</p>
+      </div>
+      <div class="property-list">
+        <div
+          *ngFor="let prop of properties"
+          class="property-card"
+          [class.active]="selectedProperty?.name === prop.name"
+          (click)="selectProperty(prop)">
+          <p class="prop-name">🏠 {{ prop.name }}</p>
+          <p class="prop-address">{{ prop.address }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total + Proceed -->
+    <div class="cart-footer">
+      <div class="total-row">
+        <p>Total</p>
+        <p class="total-amount">₹{{ getTotal() }}</p>
+      </div>
+      <button
+        class="btn-primary"
+        [disabled]="!selectedProperty"
+        (click)="proceedToBooking()">
+        Proceed to Book
+      </button>
+    </div>
+
+  </div>
+</div>

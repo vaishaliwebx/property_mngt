@@ -1,0 +1,40 @@
+<p>confirm works!</p>
+<div class="confirm-container">
+
+  <div class="confirm-card">
+
+    <div class="success-icon">✓</div>
+
+    <h2>Booking Confirmed!</h2>
+    <p class="subtitle">Your booking has been placed successfully</p>
+
+    <div class="booking-id">
+      <p class="label">Booking ID</p>
+      <p class="value">{{ bookingId }}</p>
+    </div>
+
+    <div class="items-list">
+      <p class="section-title">Services Booked</p>
+      <div *ngFor="let item of items" class="item-row">
+        <p class="item-name">{{ item.name }}</p>
+        <p class="item-price">₹{{ item.price }}</p>
+      </div>
+      <div class="total-row">
+        <p>Total Paid</p>
+        <p class="total">₹{{ total }}</p>
+      </div>
+    </div>
+
+    <div class="status-row">
+      <div class="status-chip">🔧 Technician Assigned</div>
+      <div class="status-chip">📅 Scheduled</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-secondary" (click)="goHome()">Back to Home</button>
+      <button class="btn-primary" (click)="goToBookings()">My Bookings</button>
+    </div>
+
+  </div>
+
+</div>

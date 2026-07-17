@@ -1,0 +1,175 @@
+.setup-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #fde8dc 0%, #fff 50%, #fdd9c4 100%);
+
+  .setup-card {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 480px;
+    border: 0.5px solid #f0e0d8;
+    box-shadow: 0 8px 32px rgba(241, 92, 34, 0.08);
+
+    .setup-header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 0.5px solid #f5ede8;
+
+      h2 {
+        font-size: 20px;
+        font-weight: 600;
+        color: #1a1a1a;
+        margin: 0 0 6px;
+
+        span { color: #F15C22; }
+      }
+
+      p {
+        font-size: 13px;
+        color: #888;
+        margin: 0;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 500;
+        color: #444;
+        margin-bottom: 6px;
+      }
+
+      input, select {
+        width: 100%;
+        padding: 10px 14px;
+        border: 0.5px solid #e8d8d0;
+        border-radius: 10px;
+        font-size: 14px;
+        outline: none;
+        box-sizing: border-box;
+        transition: border-color 0.2s, box-shadow 0.2s;
+        background: #fffaf8;
+
+        &:focus {
+          border-color: #F15C22;
+          box-shadow: 0 0 0 3px rgba(241, 92, 34, 0.08);
+          background: white;
+        }
+      }
+    }
+
+    .tenants-section {
+      margin-bottom: 1.2rem;
+
+      .tenants-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+
+        label {
+          font-size: 13px;
+          font-weight: 500;
+          color: #444;
+
+          span {
+            color: #aaa;
+            font-weight: 400;
+          }
+        }
+
+        .btn-add-tenant {
+          font-size: 12px;
+          color: #F15C22;
+          background: #fff5f0;
+          border: 0.5px solid #F15C22;
+          border-radius: 8px;
+          padding: 5px 12px;
+          cursor: pointer;
+          font-weight: 500;
+
+          &:hover {
+            background: #F15C22;
+            color: white;
+          }
+        }
+      }
+
+      .tenant-card {
+        background: #fffaf8;
+        border: 0.5px solid #e8d8d0;
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 10px;
+
+        .tenant-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 10px;
+
+          p {
+            font-size: 13px;
+            font-weight: 500;
+            color: #F15C22;
+          }
+
+          .btn-remove {
+            font-size: 11px;
+            color: #e53935;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+          }
+        }
+      }
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      background: #F15C22;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: all 0.2s;
+      box-shadow: 0 4px 12px rgba(241, 92, 34, 0.25);
+
+      &:hover {
+        background: #d94e1a;
+        box-shadow: 0 6px 16px rgba(241, 92, 34, 0.35);
+        transform: translateY(-1px);
+      }
+
+      &:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        box-shadow: none;
+        transform: none;
+      }
+    }
+
+    .error {
+      font-size: 11px;
+      color: #e53935;
+      margin-top: 4px;
+      display: block;
+    }
+  }
+}
