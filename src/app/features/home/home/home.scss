@@ -35,8 +35,7 @@ $bg-light: #fafafa;
   align-items: center;
 }
 
-.cart-btn,
-.profile-btn {
+.cart-btn {
   position: relative;
   width: 40px;
   height: 40px;
@@ -54,7 +53,26 @@ $bg-light: #fafafa;
     border-color: $primary;
   }
 }
+.profile-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: $primary;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
 
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
 .cart-count {
   position: absolute;
   top: -4px;
@@ -141,38 +159,46 @@ $bg-light: #fafafa;
   margin: 0 0 14px;
 }
 
-// ==== Category Chips ====
+// ==== Category Chips (e-commerce style pill scroller) ====
 .categories-row {
   display: flex;
   gap: 10px;
   overflow-x: auto;
-  padding-bottom: 6px;
-  scrollbar-width: thin;
+  padding: 4px 2px 12px;
+  scrollbar-width: none; // Firefox
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none; // Chrome/Safari - hides ugly scrollbar
+  }
 }
 
 .category-chip {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 10px 16px;
+  padding: 10px 18px;
   border: 1px solid $border-color;
-  border-radius: 20px;
+  border-radius: 24px;
   background: #fff;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
   flex-shrink: 0;
-  transition: all 0.15s ease;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
 
   &:hover {
     border-color: $primary;
+    transform: translateY(-1px);
   }
 
   &.active {
     background: $primary;
     border-color: $primary;
     color: #fff;
+    box-shadow: 0 4px 10px rgba(241, 92, 34, 0.25);
   }
 }
 
@@ -301,5 +327,30 @@ $bg-light: #fafafa;
   .services-grid {
     grid-template-columns: 1fr 1fr;
     gap: 12px;
+  }
+}
+// ==== Package Cards — visually distinct from service cards ====
+.package-card-mini {
+  min-width: 220px;
+  flex-shrink: 0;
+  cursor: pointer;
+  background: linear-gradient(135deg, #fff8f4 0%, #fff 100%);
+  border: 1px solid rgba(241, 92, 34, 0.25);
+
+  &:hover {
+    box-shadow: 0 6px 16px rgba(241, 92, 34, 0.15);
+    transform: translateY(-3px);
+  }
+}
+.packages-scroll {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 4px 2px 12px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
   }
 }

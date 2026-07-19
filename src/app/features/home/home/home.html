@@ -10,7 +10,9 @@
           {{ (cart$ | async)!.length }}
         </span>
       </button>
-      <button class="profile-btn" (click)="goToProfile()">👤</button>
+      <button class="profile-btn" (click)="goToProfile()">
+  {{ userInitial }}
+</button>
     </div>
   </div>
 

@@ -31,7 +31,6 @@ export class Home {
 
   cart$ = this.cartService.cart$;
 
-  // 8 real service categories — no Packages mixed in here
   categories: CategoryItem[] = [
     {
       id: 1,
@@ -111,7 +110,6 @@ export class Home {
     }
   ];
 
-  // Separate — these match ALL_PACKAGES in package-detail.ts and have real detail pages
   servicePackages: ServiceItem[] = [
     { id: 25, name: 'Basic Home Care', price: 1299, duration: '3 hrs' },
     { id: 26, name: 'Quick Fix', price: 1999, duration: '4 hrs' },
@@ -124,6 +122,11 @@ export class Home {
     { id: 33, name: 'Renovation Pack', price: 12999, duration: '5 days' },
     { id: 34, name: 'Full Maintenance', price: 14999, duration: '1 week' },
   ];
+
+  get userInitial(): string {
+    const email = localStorage.getItem('userEmail') || 'V';
+    return email.charAt(0).toUpperCase();
+  }
 
   selectedCategory = this.categories[0];
 
