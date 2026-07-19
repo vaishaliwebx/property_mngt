@@ -32,23 +32,28 @@
     </span>
   </div>
 
-  <div class="form-row">
-    <div class="form-group">
-      <label>City</label>
-      <input type="text" formControlName="city" placeholder="e.g. Hyderabad" />
-      <span class="error" *ngIf="propertyForm.get('city')?.touched && propertyForm.get('city')?.invalid">
-        City is required
-      </span>
-    </div>
-
-    <div class="form-group">
-      <label>State</label>
-      <input type="text" formControlName="state" placeholder="e.g. Telangana" />
-      <span class="error" *ngIf="propertyForm.get('state')?.touched && propertyForm.get('state')?.invalid">
-        State is required
-      </span>
-    </div>
+<div class="form-row">
+  <div class="form-group">
+    <label>State</label>
+    <select formControlName="state">
+      <option *ngFor="let s of states" [value]="s">{{ s }}</option>
+    </select>
+    <span class="error" *ngIf="propertyForm.get('state')?.touched && propertyForm.get('state')?.invalid">
+      State is required
+    </span>
   </div>
+
+  <div class="form-group">
+    <label>City</label>
+    <select formControlName="city">
+      <option value="" disabled>Select City</option>
+      <option *ngFor="let c of cities" [value]="c">{{ c }}</option>
+    </select>
+    <span class="error" *ngIf="propertyForm.get('city')?.touched && propertyForm.get('city')?.invalid">
+      City is required
+    </span>
+  </div>
+</div>
 
   <div class="form-row">
     <div class="form-group">
@@ -107,5 +112,25 @@
     Continue
   </button>
     </form>
+
+    <app-confirm-dialog
+      [visible]="showConfirmDialog"
+      title="Add this property?"
+      message="Please confirm the details are correct before saving."
+      confirmText="Yes, Add Property"
+      cancelText="Go Back"
+      (confirmed)="confirmAddProperty()"
+      (cancelled)="cancelAddProperty()">
+    </app-confirm-dialog>
+
   </div>
+  <app-confirm-dialog
+  [visible]="showNoTenantWarning"
+  title="No tenant added"
+  message="You haven't added any tenant for this property. Do you want to continue without one?"
+  confirmText="Yes, Continue"
+  cancelText="Add Tenant"
+  (confirmed)="confirmWithoutTenant()"
+  (cancelled)="cancelNoTenantWarning()">
+</app-confirm-dialog>
 </div>

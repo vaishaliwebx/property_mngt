@@ -1,0 +1,74 @@
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(9, 9, 9, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-box {
+  background: #fdfbfb;
+  border: 1px solid #65310b;
+  border-radius: 12px;
+  padding: 24px;
+  width: 90%;
+  max-width: 380px;
+  box-shadow: 0 8px 24px rgba(255, 107, 0, 0.15);
+  animation: slideUp 0.25s ease;
+
+  h3 {
+    color: #000000;
+    margin: 0 0 8px;
+    font-size: 18px;
+  }
+
+  p {
+    color: #0b0b0b;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  button {
+    padding: 8px 18px;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+
+  .btn-cancel {
+    background: transparent;
+    border: 1px solid #555;
+    color: #ccc;
+  }
+
+  .btn-confirm {
+    background: #ff6b00;
+    color: #fff;
+    font-weight: 600;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
