@@ -58,12 +58,33 @@ export const routes: Routes = [
         .then(m => m.Bookings)
   },
   {
+    path: 'booking/:id',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/bookings/booking-detail/booking-detail')
+        .then(m => m.BookingDetailComponent)
+  },
+  {
     path: 'profile',
     canActivate: [authGuard],
     loadComponent: () =>
       import('./features/profile/profile/profile')
         .then(m => m.Profile)
   },
+  {
+  path: 'properties',
+  canActivate: [authGuard],
+  loadComponent: () =>
+    import('./features/properties/properties/properties')
+      .then(m => m.PropertiesComponent)
+},
+{
+  path: 'service/:id',
+  canActivate: [authGuard],
+  loadComponent: () =>
+    import('./features/home/service-detail/service-detail')
+      .then(m => m.ServiceDetail)
+},
   {
     path: '',
     redirectTo: 'auth',

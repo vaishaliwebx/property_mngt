@@ -8,11 +8,11 @@
   </div>
 
   <!-- Hero -->
-  <div class="hero">
-    <div class="hero-icon">📦</div>
-    <h2>{{ package.name }}</h2>
-    <p>{{ package.description }}</p>
-  </div>
+<div class="hero">
+  <img [src]="package.image" class="hero-image" [alt]="package.name" onerror="this.style.display='none'" />
+  <h2>{{ package.name }}</h2>
+  <p>{{ package.description }}</p>
+</div>
 
   <!-- Meta -->
   <div class="meta-row">

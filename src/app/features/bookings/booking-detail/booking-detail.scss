@@ -1,0 +1,353 @@
+.booking-detail-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg);
+  position: relative;
+}
+
+/* HEADER */
+.detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  .btn-back {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--ink);
+    transition: all 0.2s ease;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    &:hover {
+      background: var(--primary-tint);
+      color: var(--primary);
+    }
+  }
+
+  .header-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 0;
+  }
+}
+
+/* SCROLL CONTENT */
+.scroll-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 20px 100px;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* OVERVIEW SECTION */
+.overview-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+
+  .overview-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .booking-id {
+    font-family: var(--font-mono);
+    color: var(--primary);
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .category-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    background: var(--bg);
+    color: var(--ink-soft);
+    padding: 2px 7px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+  }
+
+  .service-name {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 4px 0 12px;
+  }
+
+  .service-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: flex-start;
+    font-size: 13.5px;
+
+    .k {
+      color: var(--muted);
+      width: 140px;
+      flex-shrink: 0;
+    }
+
+    .v {
+      font-weight: 600;
+      color: var(--ink);
+    }
+  }
+}
+
+/* BILL SUMMARY CARD */
+.bill-summary-section {
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.bill-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  padding: 20px 0 0;
+}
+
+.bill-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 20px;
+  font-size: 14px;
+  color: #666;
+
+  .value {
+    font-weight: 600;
+    color: var(--ink);
+    font-family: var(--font-mono);
+
+    &.text-success {
+      color: #2e7d32 !important;
+    }
+  }
+
+  &.total-row {
+    background: #fff9f6;
+    padding: 20px;
+    align-items: center;
+
+    .label {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .total-amount {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+  }
+}
+
+/* Scallop Divider Separator */
+.scallop-divider {
+  position: relative;
+  height: 10px;
+  background: var(--surface);
+  margin: 10px 0 0;
+  overflow: hidden;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6px;
+    background-image: radial-gradient(circle, var(--border) 4px, transparent 5px);
+    background-size: 12px 12px;
+    background-position: 0px 4px;
+  }
+}
+
+/* REVIEWS SECTION */
+.reviews-section {
+  margin-bottom: 20px;
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .view-all-link {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+
+  .review-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .reviewer-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #ffebd6;
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .reviewer-meta {
+    flex: 1;
+  }
+
+  .reviewer-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .review-date {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+
+  .star-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #fff8eb;
+    border: 1px solid #ffe8cc;
+    padding: 3px 8px;
+    border-radius: 99px;
+
+    .star-icon {
+      color: var(--warning);
+      font-size: 13px;
+    }
+
+    .star-number {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+  }
+
+  .review-comment {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+    margin: 0;
+  }
+}
+
+/* STICKY FOOTER BUTTON */
+.detail-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 16px 20px;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-cancel-booking {
+  width: 100%;
+  max-width: 560px;
+  padding: 14px;
+  border-radius: 99px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.25);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+  }
+}
+
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 16px;
+  color: var(--muted);
+}

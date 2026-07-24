@@ -1,56 +1,195 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary: #ff6b00;
+  --primary-dark: #e05e00;
+  --primary-tint: #fff5ee;
+  --primary-tint-2: #ffe8d6;
+  --ink: #1f2937;
+  --ink-soft: #4b5563;
+  --muted: #9ca3af;
+  --surface: #ffffff;
+  --bg: #f9fafb;
+  --border: #e5e7eb;
+  --success: #10b981;
+  --success-tint: #ecfdf5;
+  --warning: #f59e0b;
+  --warning-tint: #fffbeb;
+  --danger: #ef4444;
+  --danger-tint: #fef2f2;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 10px 25px rgba(255, 107, 0, 0.08);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
   background: none;
-}
-// Smooth transitions for all interactive elements
-button, select, input, .tenant-card, a {
+  color: inherit;
   transition: all 0.2s ease;
-}
 
-button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  opacity: 0.9;
-}
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    opacity: 0.95;
+  }
 
-button:active:not(:disabled) {
-  transform: translateY(0);
-}
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
 
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-// Card hover lift (for property cards, service cards etc.)
-.tenant-card, .property-card, .service-card {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-
-  &:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(255, 107, 0, 0.12);
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 }
 
-// Input focus glow
-input:focus, select:focus {
-  outline: none;
-  border-color: #ff6b00;
-  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.12);
+input, select {
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.12);
+  }
 }
 
-// Fade-in for dynamically appearing elements (tenant cards, errors)
-.tenant-card, .error {
-  animation: fadeInUp 0.25s ease;
+h1, h2, h3, .display {
+  font-family: var(--font-display);
 }
 
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+.mono {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* PropertyMngt Orange Primary Button */
+.btn-primary {
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.25);
+
+  &:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 6px 16px rgba(255, 107, 0, 0.35);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/* PropertyMngt Card Lift Effect */
+.property-card, .service-card, .svc-card, .booking-card, .stat-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 107, 0, 0.12);
+  }
+}
+
+/* Global SVG constraints */
+svg {
+  display: inline-block;
+  vertical-align: middle;
+  max-width: 100%;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.icon-sm {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.icon-xs {
+  width: 13px;
+  height: 13px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+/* MINIMAL ANIMATIONS & TRANSITIONS */
+.page-animate {
+  animation: pageFadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.pulse-badge {
+  animation: badgePulse 2s infinite ease-in-out;
+}
+
+@keyframes pageFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes badgePulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.4);
+  }
+  70% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 5px rgba(255, 107, 0, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 107, 0, 0);
+  }
 }

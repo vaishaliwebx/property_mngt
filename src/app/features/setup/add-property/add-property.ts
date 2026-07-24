@@ -1,8 +1,8 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormGroup, FormControl, Validators, FormArray } from '@angular/forms';
-import { Router } from '@angular/router';
-import { PropertyService } from '../../../core/property';
+import { Router, ActivatedRoute } from '@angular/router';
+import { PropertyService, Property } from '../../../core/property';
 import { STATES_CITIES, STATES_LIST } from '../../../shared/components/india-states-cities';
 import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialog/confirm-dialog';
 
@@ -13,13 +13,16 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
   templateUrl: './add-property.html',
   styleUrl: './add-property.scss'
 })
-export class AddPropertyComponent {
+export class AddPropertyComponent implements OnInit {
 
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
   private propertyService = inject(PropertyService);
 
   showConfirmDialog = false;
   showNoTenantWarning = false;
+  isEditMode = false;
+  editingPropertyId: number | null = null;
 
   states = STATES_LIST;
   cities: string[] = STATES_CITIES['Telangana'];
@@ -38,8 +41,47 @@ export class AddPropertyComponent {
   constructor() {
     this.propertyForm.get('state')?.valueChanges.subscribe(state => {
       this.cities = STATES_CITIES[state as string] || [];
-      this.propertyForm.get('city')?.setValue('');
     });
+  }
+
+  ngOnInit() {
+    this.route.queryParams.subscribe(params => {
+      if (params['id']) {
+        const propId = Number(params['id']);
+        const prop = this.propertyService.getPropertyById(propId);
+        if (prop) {
+          this.isEditMode = true;
+          this.editingPropertyId = propId;
+          this.loadPropertyData(prop);
+        }
+      }
+    });
+  }
+
+  loadPropertyData(prop: Property) {
+    if (prop.state && STATES_CITIES[prop.state]) {
+      this.cities = STATES_CITIES[prop.state];
+    }
+    this.propertyForm.patchValue({
+      name: prop.name,
+      address: prop.address,
+      locality: prop.locality,
+      state: prop.state,
+      city: prop.city,
+      zipcode: prop.zipcode,
+      type: prop.type
+    });
+
+    this.tenants.clear();
+    if (prop.tenants && prop.tenants.length) {
+      prop.tenants.forEach(t => {
+        this.tenants.push(new FormGroup({
+          name: new FormControl(t.name, Validators.required),
+          contact: new FormControl(t.contact, Validators.required),
+          unit: new FormControl(t.unit || '')
+        }));
+      });
+    }
   }
 
   get tenants() {
@@ -78,10 +120,19 @@ export class AddPropertyComponent {
   }
 
   confirmAddProperty() {
-    this.propertyService.addProperty(this.propertyForm.value as any);
-    console.log('Saved properties:', this.propertyService.getProperties());
-    this.showConfirmDialog = false;
-    this.router.navigateByUrl('/home');
+    if (this.isEditMode && this.editingPropertyId !== null) {
+      this.propertyService.updateProperty(this.editingPropertyId, this.propertyForm.value as any);
+      this.showConfirmDialog = false;
+      this.router.navigateByUrl('/properties');
+    } else {
+      this.propertyService.addProperty(this.propertyForm.value as any);
+      this.showConfirmDialog = false;
+      this.router.navigateByUrl('/home');
+    }
+  }
+
+  goBack() {
+    this.router.navigateByUrl('/properties');
   }
 
   cancelAddProperty() {

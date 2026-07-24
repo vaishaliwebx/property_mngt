@@ -1,92 +1,163 @@
-<div class="home-container">
-
-  <!-- Navbar -->
-  <div class="navbar">
-    <h1>PropertyMngt</h1>
-    <div class="nav-actions">
-      <button class="cart-btn" (click)="goToCart()">
-        🛒
-        <span *ngIf="(cart$ | async)!.length > 0" class="cart-count">
-          {{ (cart$ | async)!.length }}
-        </span>
+<div class="home-page page-animate">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="loc-chip" (click)="goToProperties()">
+      <div class="loc-pin">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+      </div>
+      <div>
+        <div class="loc-label">Current location <svg class="icon-xs" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
+        <div class="loc-value">{{ primaryPropertyName }} · {{ primaryPropertyAddress }}</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="circle-btn" (click)="goToCart()">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 12.2a2 2 0 002 1.8h8.6a2 2 0 002-1.6L22 8H6"/></svg>
+        <span class="dot" *ngIf="(cart$ | async)?.length"></span>
       </button>
-      <button class="profile-btn" (click)="goToProfile()">
-  {{ userInitial }}
-</button>
+      <button class="circle-btn" (click)="goToProfile()">
+        <span class="user-initial">{{ userInitial }}</span>
+      </button>
     </div>
-  </div>
+  </header>
 
-  <!-- Search Bar -->
-  <div class="search-bar">
-    <input
-      type="text"
-      placeholder="Search services..."
-      (input)="onSearch($event)" />
-    <span class="search-icon">🔍</span>
-  </div>
-
-  <!-- Hero -->
-  <div class="hero">
-    <h2>What service do you need today?</h2>
-    <p>Professional home services at your doorstep</p>
-  </div>
-
-  <!-- Categories -->
-  <div class="section">
-    <p class="section-title">Categories</p>
-    <div class="categories-row">
-      <div
-        *ngFor="let cat of categories"
-        class="category-chip"
-        [class.active]="selectedCategory.id === cat.id"
-        (click)="selectCategory(cat)">
-        <span>{{ cat.icon }}</span>
-        <span>{{ cat.name }}</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Services for selected category -->
-  <div class="section">
-    <p class="section-title">{{ selectedCategory.name }} Services</p>
-    <div *ngIf="filteredServices.length === 0" class="no-results">
-      <p>No services found for "{{ searchQuery }}"</p>
-    </div>
-    <div class="services-grid">
-      <div *ngFor="let item of filteredServices" class="service-card">
-        <div class="card-top">
-          <p class="item-name">{{ item.name }}</p>
-          <p class="item-duration">⏱ {{ item.duration }}</p>
+  <div class="page-wrap">
+    <!-- HERO SLIDER -->
+    <div class="hero-slider-wrap">
+      <div class="hero-slider" [style.transform]="'translateX(-' + (activeBannerIndex * 100) + '%)'">
+        <div *ngFor="let b of banners; let i = index" class="hero" [style.background]="b.gradient">
+          <div class="hero-content">
+            <div class="hero-top-row">
+              <span class="hero-eyebrow">{{ b.eyebrow }}</span>
+              <span class="hero-badge" *ngIf="b.badgeText">{{ b.badgeText }}</span>
+            </div>
+            <div class="hero-title">{{ b.title }}</div>
+            <div class="hero-subtitle">{{ b.subtitle }}</div>
+            <button class="hero-cta" (click)="goToCart()">
+              {{ b.buttonText }} <svg class="icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="hero-art">
+            <svg viewBox="0 0 24 24"><path [attr.d]="b.iconPath"/></svg>
+          </div>
         </div>
-        <p class="item-price">₹{{ item.price }}</p>
-        <button
-          class="btn-add"
-          [class.added]="isInCart(item.id)"
-          (click)="addToCart(item)">
-          {{ isInCart(item.id) ? '✓ Remove' : 'Add to Cart' }}
-        </button>
       </div>
-    </div>
-  </div>
 
-  <!-- Service Packages — separate section, real detail pages -->
-  <div class="section">
-    <p class="section-title">Service Packages</p>
-    <div class="packages-scroll">
-      <div
-        *ngFor="let pkg of servicePackages"
-        class="package-card-mini"
-        (click)="viewPackage(pkg.id)">
-        <div class="card-top">
-          <p class="item-name">{{ pkg.name }}</p>
-          <p class="item-duration">⏱ {{ pkg.duration }}</p>
+      <button class="hero-nav-btn prev" (click)="prevBanner()" title="Previous slide">
+        <svg class="icon-sm" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button class="hero-nav-btn next" (click)="nextBanner()" title="Next slide">
+        <svg class="icon-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <!-- HERO DOTS -->
+    <div class="hero-dots">
+      <span *ngFor="let b of banners; let i = index"
+            [class.on]="activeBannerIndex === i"
+            (click)="setBanner(i)"></span>
+    </div>
+
+    <!-- TOP CATEGORIES GRID -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-title">Top categories</div>
+        <a class="link-btn">View all</a>
+      </div>
+      <div class="cat-grid">
+        <div *ngFor="let cat of categories" class="cat-item" [class.active]="selectedCategory.id === cat.id" (click)="selectCategory(cat)">
+          <div class="cat-icon">
+            <svg class="icon" viewBox="0 0 24 24"><path [attr.d]="cat.iconPath"/></svg>
+          </div>
+          <div class="cat-label">{{ cat.name }}</div>
         </div>
-        <p class="item-price">₹{{ pkg.price }}</p>
-        <button class="btn-view-more">
-          View More →
-        </button>
+      </div>
+    </div>
+
+    <!-- SERVICES FOR SELECTED CATEGORY -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-title">{{ selectedCategory.name }} Services</div>
+      </div>
+      <div class="svc-grid">
+        <div *ngFor="let s of selectedCategory.services" class="svc-card">
+          <div class="svc-provider">
+            <div class="avatar">{{ getInitials(s.provider) }}</div>
+            <div class="name">{{ s.provider || 'Hometain Serviceman' }}</div>
+            <div class="svc-rating">
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.4 7.1.8-5.2 4.8 1.5 7-6.3-3.7L5.7 21l1.5-7L2 9.2l7.1-.8z"/></svg>
+              {{ s.rating || 4.8 }}
+            </div>
+          </div>
+          <div class="svc-media">
+            <img [src]="s.image" [alt]="s.name" class="svc-img" *ngIf="s.image">
+            <div class="media-ph" *ngIf="!s.image">
+              <svg class="icon-lg" viewBox="0 0 24 24"><path [attr.d]="selectedCategory.iconPath"/></svg>
+            </div>
+            <div class="badge-time">
+              <svg class="icon-xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              {{ s.duration }}
+            </div>
+          </div>
+          <div class="svc-body">
+            <div class="svc-top">
+              <div class="svc-name">{{ s.name }}</div>
+              <div class="svc-price">
+                <span class="now">₹{{ s.price }}</span>
+              </div>
+            </div>
+            <div class="svc-meta">
+              <svg class="icon-xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              {{ s.duration }}
+              <span class="dot-sep"></span>
+              Min 1 serviceman
+            </div>
+            <div class="svc-foot">
+              <button class="btn-add" [class.added]="isInCart(s.id)" (click)="addToCart(s)">
+                {{ isInCart(s.id) ? '✓ Added' : '+ Add' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SERVICE PACKAGES -->
+    <div class="section">
+      <div class="section-head">
+        <div class="section-title">Service packages</div>
+        <a class="link-btn">View all</a>
+      </div>
+      <div class="pkg-scroll">
+        <div *ngFor="let pkg of servicePackages" 
+             class="pkg-card" 
+             [class.highlighted]="pkg.highlighted" 
+             (click)="viewPackage(pkg.id)">
+          
+          <div class="pkg-card-top">
+            <div class="pkg-icon-box">
+              <svg class="icon" viewBox="0 0 24 24"><path [attr.d]="pkg.iconPath"/></svg>
+            </div>
+            <div class="pkg-badge" *ngIf="pkg.badge">{{ pkg.badge }}</div>
+            <div class="pkg-dur" *ngIf="!pkg.badge">⏱ {{ pkg.duration }}</div>
+          </div>
+
+          <div class="pkg-info">
+            <div class="pkg-name">{{ pkg.name }}</div>
+            <div class="pkg-desc">{{ pkg.description }}</div>
+          </div>
+
+          <div class="pkg-card-foot">
+            <div class="pkg-price-wrap">
+              <span class="pkg-price-label">From</span>
+              <span class="pkg-price">₹{{ pkg.price }}</span>
+            </div>
+            <button class="pkg-cta-btn">
+              View <svg class="icon-xs" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
-
 </div>

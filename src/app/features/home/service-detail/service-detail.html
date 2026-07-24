@@ -1,0 +1,69 @@
+<div class="detail-container" *ngIf="service">
+
+  <div class="navbar">
+    <button class="back-btn" (click)="goBack()">← Back</button>
+    <h1>Service Details</h1>
+    <div></div>
+  </div>
+
+  <div class="hero">
+    <img [src]="service.image" class="hero-image" [alt]="service.name" onerror="this.style.display='none'" />
+    <h2>{{ service.name }}</h2>
+    <p>{{ service.description }}</p>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-card">
+      <p class="meta-label">Duration</p>
+      <p class="meta-value">⏱ {{ service.duration }}</p>
+    </div>
+    <div class="meta-card">
+      <p class="meta-label">Price</p>
+      <p class="meta-value price">₹{{ service.price }}</p>
+    </div>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-card">
+      <p class="meta-label">Category</p>
+      <p class="meta-value">{{ service.category }}</p>
+    </div>
+    <div class="meta-card">
+      <p class="meta-label">Servicemen Needed</p>
+      <p class="meta-value">👷 {{ service.servicemen }}</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <p class="section-title">How It Works</p>
+    <div class="workflow-list">
+      <div *ngFor="let step of workflowSteps; let i = index" class="workflow-item">
+        <div class="workflow-icon">{{ step.icon }}</div>
+        <div class="workflow-text">
+          <p class="workflow-title">{{ i + 1 }}. {{ step.title }}</p>
+          <p class="workflow-desc">{{ step.desc }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="detail-footer">
+    <div class="footer-buttons">
+      <button class="btn-secondary" (click)="goToCart()">
+        🛒 Go to Cart
+      </button>
+      <button
+        class="btn-primary"
+        [class.added]="isInCart()"
+        (click)="addToCart()">
+        {{ isInCart() ? '✓ Remove from Cart' : 'Add to Cart' }}
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<div class="not-found" *ngIf="!service">
+  <p>Service not found</p>
+  <button (click)="goBack()">Go Back</button>
+</div>

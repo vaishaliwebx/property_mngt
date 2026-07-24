@@ -58,6 +58,27 @@
       }
     }
 
+    .remember-row {
+      margin-bottom: 1.2rem;
+
+      .checkbox-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: #444;
+        cursor: pointer;
+        user-select: none;
+
+        input[type="checkbox"] {
+          accent-color: #F15C22;
+          width: 16px;
+          height: 16px;
+          cursor: pointer;
+        }
+      }
+    }
+
     .btn-primary {
       width: 100%;
       padding: 12px;

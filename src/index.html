@@ -2,12 +2,113 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Propertymngt</title>
+  <title>Hometain — Home Services & Maintenance</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" href="assets/hometain-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    .initial-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: #f9fafb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 99999;
+      font-family: 'Sora', 'Inter', sans-serif;
+    }
+    .loader-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .logo-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: #ff6b00;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(255, 107, 0, 0.2);
+      margin-bottom: 20px;
+      animation: pulseGlow 1.6s infinite ease-in-out;
+    }
+    .hometain-svg {
+      width: 32px;
+      height: 32px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .spinner-ring {
+      width: 36px;
+      height: 36px;
+      border: 3px solid rgba(255, 107, 0, 0.1);
+      border-top-color: #ff6b00;
+      border-radius: 50%;
+      animation: spinRing 0.8s linear infinite;
+      margin-bottom: 16px;
+    }
+    .loader-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #1f2937;
+      margin: 0 0 4px;
+      letter-spacing: -0.02em;
+    }
+    .loader-sub {
+      font-size: 12.5px;
+      color: #9ca3af;
+      margin: 0;
+      font-weight: 500;
+    }
+    @keyframes pulseGlow {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 10px 24px rgba(255, 107, 0, 0.2);
+      }
+      50% {
+        transform: scale(1.06);
+        box-shadow: 0 15px 30px rgba(255, 107, 0, 0.38);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 10px 24px rgba(255, 107, 0, 0.2);
+      }
+    }
+    @keyframes spinRing {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
 </head>
 <body>
-  <app-root></app-root>
+  <app-root>
+    <div class="initial-loader">
+      <div class="loader-content">
+        <div class="logo-box">
+          <svg class="hometain-svg" viewBox="0 0 24 24">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <div class="spinner-ring"></div>
+        <h1 class="loader-title">Hometain</h1>
+        <p class="loader-sub">Premium Home Care Services</p>
+      </div>
+    </div>
+  </app-root>
 </body>
 </html>

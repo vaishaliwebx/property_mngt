@@ -1,7 +1,7 @@
 <div class="auth-container">
   <div class="auth-card">
     <div class="brand">
-      <h1>PropertyMngt</h1>
+      <h1>HomeTain</h1>
       <p>Manage your properties with ease</p>
     </div>
 
@@ -28,6 +28,13 @@
           *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.invalid">
           Minimum 6 characters
         </span>
+      </div>
+
+      <div class="remember-row">
+        <label class="checkbox-label">
+          <input type="checkbox" formControlName="rememberMe">
+          <span>Remember me on this device</span>
+        </label>
       </div>
 
       <button type="submit" class="btn-primary" [disabled]="loginForm.invalid">

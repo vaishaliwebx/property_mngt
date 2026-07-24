@@ -1,29 +1,45 @@
-import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-// Fallback stubs for @angular/animations in case the package isn't installed.
-// These provide minimal shapes so the file can compile. If you have
-// @angular/animations available, remove these stubs and import from
-// '@angular/animations' instead.
-function trigger(_name: string, _steps: any): any { return undefined; }
-function transition(_stateChangeExpr: string | ((...args: any[]) => any), _steps: any): any { return undefined; }
-function style(_tokens: any): any { return undefined; }
-function animate(_timings: string, _styles?: any): any { return undefined; }
+import { Component, inject } from '@angular/core';
+import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
+import { CommonModule, AsyncPipe } from '@angular/common';
+import { CartService } from './core/cart';
+import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet /* + your existing imports */],
+  imports: [RouterOutlet, CommonModule, AsyncPipe],
   templateUrl: './app.html',
-  styleUrl: './app.scss',
-  animations: [
-    trigger('routeFade', [
-      transition('* <=> *', [
-        style({ opacity: 0 }),
-        animate('200ms ease-in-out', style({ opacity: 1 }))
-      ])
-    ])
-  ]
+  styleUrl: './app.scss'
 })
 export class App {
-  // ...existing code
+  private router = inject(Router);
+  private cartService = inject(CartService);
+
+  cart$ = this.cartService.cart$;
+  currentRoute = '';
+  railClosed = false;
+
+  constructor() {
+    this.router.events.pipe(
+      filter(e => e instanceof NavigationEnd)
+    ).subscribe((e: any) => {
+      this.currentRoute = e.urlAfterRedirects || e.url;
+    });
+  }
+
+  get isAuthOrSetup(): boolean {
+    return this.currentRoute.includes('/auth') || this.currentRoute.includes('/setup');
+  }
+
+  toggleRail() {
+    this.railClosed = !this.railClosed;
+  }
+
+  navigate(path: string) {
+    this.router.navigateByUrl(path);
+  }
+
+  isActive(path: string): boolean {
+    return this.currentRoute.includes(path);
+  }
 }

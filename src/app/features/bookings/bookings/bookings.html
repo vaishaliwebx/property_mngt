@@ -1,49 +1,126 @@
-<div class="bookings-container">
-
-  <!-- Navbar -->
-  <div class="navbar">
-    <button class="back-btn" (click)="goHome()">← Home</button>
-    <h1>My Bookings</h1>
-    <button class="profile-btn" (click)="goToProfile()">👤</button>
+<div class="bookings-page page-animate">
+  <div class="page-title-row">
+    <div>
+      <h1 class="page-title">My Bookings</h1>
+      <p class="page-subtitle">Track, reschedule, or view past service bookings</p>
+    </div>
+    <button class="btn-new-booking" (click)="goHome()">+ New Booking</button>
   </div>
 
-  <!-- Bookings List -->
-  <div class="bookings-list">
-    <div *ngFor="let booking of bookings" class="booking-card">
+  <!-- FILTER TABS -->
+  <div class="filter-tabs">
+    <button class="tab-btn" [class.active]="activeFilter === 'all'" (click)="setFilter('all')">
+      All Bookings ({{ bookings.length }})
+    </button>
+    <button class="tab-btn" [class.active]="activeFilter === 'confirmed'" (click)="setFilter('confirmed')">
+      Upcoming (2)
+    </button>
+    <button class="tab-btn" [class.active]="activeFilter === 'done'" (click)="setFilter('done')">
+      Completed (2)
+    </button>
+  </div>
 
-      <div class="card-top">
-        <div>
-          <p class="service-name">{{ booking.service }}</p>
-          <p class="category">{{ booking.category }}</p>
-        </div>
-        <span class="status-chip" [ngClass]="getStatusColor(booking.status)">
-          {{ booking.status }}
-        </span>
-      </div>
+  <!-- DROPDOWN FILTERS BAR -->
+  <div class="bookings-filter-bar">
+    <div class="filter-group">
+      <label class="filter-label">Filter by Category</label>
+      <select (change)="onCategoryChange($event)" class="filter-select">
+        <option value="all">All Categories</option>
+        <option value="Electrical">Electrical</option>
+        <option value="Plumbing">Plumbing</option>
+        <option value="Roofing">Roofing</option>
+        <option value="Service Package">Service Packages</option>
+      </select>
+    </div>
 
-      <div class="card-details">
-        <div class="detail-row">
-          <span>📅</span>
-          <p>{{ booking.date }} · {{ booking.slot }}</p>
-        </div>
-        <div class="detail-row">
-          <span>🔧</span>
-          <p>{{ booking.technician }}</p>
-        </div>
-        <div class="detail-row">
-          <span>🪪</span>
-          <p>{{ booking.id }}</p>
-        </div>
-      </div>
-
-      <div class="card-footer">
-        <p class="price">₹{{ booking.price }}</p>
-        <div class="progress-bar" *ngIf="booking.status === 'In Progress'">
-          <div class="progress-fill"></div>
-        </div>
-      </div>
-
+    <div class="filter-group">
+      <label class="filter-label">Filter by Location</label>
+      <select (change)="onLocationChange($event)" class="filter-select">
+        <option value="all">All Locations</option>
+        <option value="Banjara Hills">Banjara Hills, Hyderabad</option>
+      </select>
     </div>
   </div>
 
+  <!-- BOOKINGS LIST -->
+  <div class="bookings-list">
+    <div *ngIf="filteredBookings.length === 0" class="no-bookings">
+      <p>No bookings found in this category.</p>
+    </div>
+
+    <div *ngFor="let b of filteredBookings" class="booking-card clickable" (click)="openDetail(b)" title="Click to view details & progress">
+      <div class="booking-top">
+        <div class="booking-thumb">
+          <svg class="icon" viewBox="0 0 24 24"><path [attr.d]="b.iconPath"/></svg>
+        </div>
+        <div class="booking-main">
+          <div class="booking-id-row">
+            <span class="booking-id">{{ b.id }}</span>
+            <span class="category-tag">{{ b.category }}</span>
+          </div>
+          <div class="booking-name">{{ b.name }}</div>
+          <div class="booking-price">₹{{ b.price }}</div>
+        </div>
+        <span class="status-pill" [class]="b.status">
+          {{ b.status === 'confirmed' ? 'Upcoming' : 'Completed' }}
+        </span>
+      </div>
+
+      <div class="booking-divider"></div>
+
+      <div class="booking-rows">
+        <div class="b-row">
+          <span class="k">Servicemen</span>
+          <span class="v">{{ b.servicemen }}</span>
+        </div>
+        <div class="b-row">
+          <span class="k">Date &amp; Time</span>
+          <span class="v">{{ b.date }} · {{ b.time }}</span>
+        </div>
+        <div class="b-row">
+          <span class="k">Location</span>
+          <span class="v">{{ b.location }}</span>
+        </div>
+      </div>
+
+      <div class="booking-footer" (click)="$event.stopPropagation()">
+        <div class="booking-provider">
+          <div class="avatar">{{ getInitials(b.provider) }}</div>
+          <div class="provider-info">
+            <div class="meta">{{ b.provider }}</div>
+            <div class="rate">
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.4 7.1.8-5.2 4.8 1.5 7-6.3-3.7L5.7 21l1.5-7L2 9.2l7.1-.8z"/></svg>
+              {{ b.rating }}
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-actions">
+          <!-- Rating widget for completed bookings -->
+          <div class="rating-widget" *ngIf="b.status === 'done'">
+            <span class="widget-label">Rate:</span>
+            <div class="stars">
+              <span *ngFor="let star of [1,2,3,4,5]" 
+                    class="star" 
+                    [class.filled]="(b.userRating || 0) >= star"
+                    (click)="rateBooking(b, star, $event)">★</span>
+            </div>
+          </div>
+
+          <button class="btn-sec" *ngIf="b.status === 'confirmed'">Reschedule</button>
+          <button class="btn-pri" *ngIf="b.status === 'confirmed'" (click)="openDetail(b)">View Ticket</button>
+          <button class="btn-sec" *ngIf="b.status === 'done'" (click)="downloadInvoice(b, $event)">Receipt</button>
+          <button class="btn-pri" *ngIf="b.status === 'done'" (click)="goHome()">Book Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION POPUP -->
+  <div class="toast-popup" *ngIf="showToast">
+    <div class="toast-content">
+      <svg class="toast-icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>
+      <span>{{ toastMessage }}</span>
+    </div>
+  </div>
 </div>

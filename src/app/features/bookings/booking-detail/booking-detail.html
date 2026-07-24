@@ -1,0 +1,105 @@
+<div class="booking-detail-page page-animate" *ngIf="booking">
+  <!-- Top Navigation Header -->
+  <header class="detail-header">
+    <button class="btn-back" (click)="goBack()" title="Back to Bookings">
+      <svg viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+    </button>
+    <h1 class="header-title">Accepted bookings</h1>
+    <div style="width: 36px;"></div> <!-- spacer to balance the back button -->
+  </header>
+
+  <div class="scroll-content">
+    <!-- Booking General Overview -->
+    <div class="overview-section">
+      <div class="overview-top">
+        <span class="booking-id">#{{ booking.id }}</span>
+        <span class="category-tag">{{ booking.category }}</span>
+      </div>
+      <h2 class="service-name">{{ booking.name }}</h2>
+      <div class="service-meta">
+        <div class="meta-item">
+          <span class="k">Date &amp; Time:</span>
+          <span class="v">{{ booking.date }} at {{ booking.time }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="k">Location:</span>
+          <span class="v">{{ booking.location }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="k">Assigned Serviceman:</span>
+          <span class="v">{{ booking.provider }} ({{ booking.rating }}★)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bill Summary Card -->
+    <div class="bill-summary-section">
+      <h3 class="section-title">Bill summary</h3>
+      <div class="bill-card">
+        <div class="bill-row">
+          <span class="label">Per servicemen charge</span>
+          <span class="value">₹{{ perServicemanPrice }}.0</span>
+        </div>
+        <div class="bill-row">
+          <span class="label">{{ servicemenCount }} servicemen (₹{{ perServicemanPrice }}.0 * {{ servicemenCount }})</span>
+          <span class="value font-weight-bold">₹{{ booking.price }}.0</span>
+        </div>
+        <div class="bill-row tax-row">
+          <span class="label">Tax (2%)</span>
+          <span class="value text-success">+₹{{ taxAmount }}.0</span>
+        </div>
+        <div class="bill-row tax-row">
+          <span class="label">Platform fees</span>
+          <span class="value text-success">+₹{{ platformFees }}.0</span>
+        </div>
+        
+        <!-- Scallop Divider -->
+        <div class="scallop-divider">
+          <div class="scallop-half"></div>
+        </div>
+
+        <div class="bill-row total-row">
+          <span class="label">Total Amount</span>
+          <span class="value total-amount">₹{{ totalAmount }}.0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews Section -->
+    <div class="reviews-section">
+      <div class="section-head">
+        <h3 class="section-title">Reviews</h3>
+        <a class="view-all-link">View all</a>
+      </div>
+
+      <div class="reviews-list">
+        <div class="review-card" *ngFor="let r of reviews">
+          <div class="review-top">
+            <div class="reviewer-avatar">
+              {{ r.avatar }}
+            </div>
+            <div class="reviewer-meta">
+              <div class="reviewer-name">{{ r.name }}</div>
+              <div class="review-date">{{ r.date }}</div>
+            </div>
+            <div class="star-rating">
+              <span class="star-icon">★</span>
+              <span class="star-number">{{ r.rating }}</span>
+            </div>
+          </div>
+          <p class="review-comment">{{ r.comment }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Cancel Booking Button -->
+  <footer class="detail-footer">
+    <button class="btn-cancel-booking" (click)="cancelBooking()">Cancel Booking</button>
+  </footer>
+</div>
+
+<div class="not-found" *ngIf="!booking">
+  <p>Booking not found.</p>
+  <button class="btn-primary" (click)="goBack()">Back to Bookings</button>
+</div>
