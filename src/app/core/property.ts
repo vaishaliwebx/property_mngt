@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject } from 'rxjs';
 
 export interface Tenant {
@@ -23,15 +24,28 @@ export interface Property {
   providedIn: 'root'
 })
 export class PropertyService {
+  private http = inject(HttpClient);
+  private apiUrl = 'http://localhost:3000/api/properties';
 
   private propertiesSubject = new BehaviorSubject<Property[]>([]);
   properties$ = this.propertiesSubject.asObservable();
-  private idCounter = 1;
+
+  constructor() {
+    this.loadProperties();
+  }
+
+  loadProperties() {
+    this.http.get<Property[]>(this.apiUrl).subscribe({
+      next: (props) => this.propertiesSubject.next(props),
+      error: (err) => console.error('Failed to load properties from SQL database', err)
+    });
+  }
 
   addProperty(property: Omit<Property, 'id'>) {
-    const current = this.propertiesSubject.value;
-    const newProperty: Property = { ...property, id: this.idCounter++ };
-    this.propertiesSubject.next([...current, newProperty]);
+    this.http.post<Property>(this.apiUrl, property).subscribe({
+      next: () => this.loadProperties(),
+      error: (err) => console.error('Failed to add property to SQL database', err)
+    });
   }
 
   getProperties(): Property[] {
@@ -43,17 +57,16 @@ export class PropertyService {
   }
 
   updateProperty(id: number, updated: Omit<Property, 'id'>) {
-    const current = this.propertiesSubject.value;
-    const index = current.findIndex(p => p.id === id);
-    if (index !== -1) {
-      const newList = [...current];
-      newList[index] = { ...updated, id };
-      this.propertiesSubject.next(newList);
-    }
+    this.http.put<Property>(`${this.apiUrl}/${id}`, updated).subscribe({
+      next: () => this.loadProperties(),
+      error: (err) => console.error('Failed to update property in SQL database', err)
+    });
   }
 
   removeProperty(id: number) {
-    const current = this.propertiesSubject.value;
-    this.propertiesSubject.next(current.filter(p => p.id !== id));
+    this.http.delete<any>(`${this.apiUrl}/${id}`).subscribe({
+      next: () => this.loadProperties(),
+      error: (err) => console.error('Failed to delete property from SQL database', err)
+    });
   }
 }

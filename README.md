@@ -1,59 +1,68 @@
-# Propertymngt
+# Hometain 🏠 - Property Maintenance & Home Services Booking System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.0.2.
+Hometain is a premium, modern property management and booking application built using Angular. It allows property owners to manage their properties and seamlessly book home maintenance services, appliance servicing, painting, and professional packages.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🌟 Key Features
 
+- **🔐 Authentication & Onboarding**: Seamless login flow and property setup profile routing.
+- **🏡 Property Management**: Add, update, and manage your properties directly inside the app.
+- **⚡ Service Catalog & Discovery**: Browse, search, and discover maintenance packages and services by category (Flooring, Appliance Services, AC Deep Clean, painting, etc.).
+- **🛒 Interactive Cart System**: Add multiple services to a centralized cart with live cost calculations.
+- **📅 Dynamic Booking Calendar**: Pick custom date/time slots for each service.
+- **📋 Booking History**: Complete details page to track ongoing and past bookings.
+- **📱 Responsive Layout**: Premium, responsive interface optimized for both desktop (left rail navigation) and mobile (bottom tab bar).
+
+---
+
+## 🛠️ Technology Stack
+
+- **Framework**: Angular 22 (Standalone components)
+- **Styling**: SCSS (CSS variables, responsive design, custom gradients)
+- **State Management**: Reactive programming using RxJS Observables
+- **Build Tool**: Angular CLI & `@angular/build`
+- **Testing**: Vitest unit testing framework
+
+---
+
+## 🚀 Getting Started
+
+### 1. Prerequisites
+Ensure you have [Node.js](https://nodejs.org/) installed (v18+ recommended).
+
+### 2. Installation
+Install all dependencies:
 ```bash
-ng serve
+npm install
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+### 3. Local Development
+Run the local development server:
 ```bash
-ng generate component component-name
+npm start
 ```
+Open `http://localhost:4200/` in your browser.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## 🌐 Hosting & Deployment
 
-## Building
+Hometain is built as a static client-side application. The compiled output can be hosted for **free** on any static hosting platform (like Netlify or Vercel).
 
-To build the project run:
+### Option 1: Netlify (Easiest - Already Configured)
+This project includes a `netlify.toml` file configured to deploy the built Angular files from `dist/propertymngt/browser`.
 
-```bash
-ng build
-```
+1. Run a build to generate the production files:
+   ```bash
+   npm run build
+   ```
+2. Go to [Netlify Drop](https://app.netlify.com/drop).
+3. Drag and drop the `dist/propertymngt/browser` directory.
+4. Netlify will instantly generate a live public link!
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+*Note: For continuous deployment, you can connect your Git repository to Netlify so it auto-rebuilds on every push.*
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Option 2: Vercel CLI
+1. Run `npx vercel` in the project root directory.
+2. Log in and follow the prompts. Vercel will automatically detect Angular and handle the build and deployment.
