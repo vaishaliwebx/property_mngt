@@ -630,32 +630,31 @@
 
 /* PACKAGES CAROUSEL */
 .pkg-scroll-wrap {
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .pkg-nav-btn {
-  position: absolute;
-  top: 46%;
-  transform: translateY(-50%);
+  flex-shrink: 0;
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(17, 24, 39, 0.55);
-  color: #fff;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 5;
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 
   &:hover {
-    background: rgba(17, 24, 39, 0.8);
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
   }
-
-  &.prev { left: -14px; }
-  &.next { right: -10px; }
 
   .icon-sm {
     width: 16px;
@@ -667,6 +666,8 @@
 }
 
 .pkg-scroll {
+  flex: 1;
+  min-width: 0;
   display: flex;
   gap: 14px;
   overflow-x: auto;
