@@ -23,18 +23,11 @@ export const routes: Routes = [
         .then(m => m.Home)
   },
   {
-  path: 'package/:id',
-  canActivate: [authGuard],
-  loadComponent: () =>
-    import('./features/home/package-detail/package-detail')
-      .then(m => m.PackageDetail)
-},
-  {
-    path: 'cart',
+    path: 'package/:id',
     canActivate: [authGuard],
     loadComponent: () =>
-      import('./features/cart/cart/cart')
-        .then(m => m.Cart)
+      import('./features/home/package-detail/package-detail')
+        .then(m => m.PackageDetail)
   },
   {
     path: 'booking/slots',
@@ -70,6 +63,13 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/profile/profile/profile')
         .then(m => m.Profile)
+  },
+  {
+    path: 'about',
+    canActivate: [authGuard],
+    loadComponent: () =>
+      import('./features/about/about/about')
+        .then(m => m.AboutComponent)
   },
   {
   path: 'properties',

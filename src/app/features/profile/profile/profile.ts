@@ -55,6 +55,10 @@ export class Profile implements OnInit {
     this.router.navigateByUrl('/properties');
   }
 
+  goToAbout() {
+    this.router.navigateByUrl('/about');
+  }
+
   openEditModal() {
     this.editUser = { ...this.user };
     this.showEditModal = true;

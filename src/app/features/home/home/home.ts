@@ -1,10 +1,9 @@
 import { Component, inject, OnInit, OnDestroy } from '@angular/core';
-import { CommonModule, AsyncPipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { CartService, CartItem } from '../../../core/cart';
 import { PropertyService } from '../../../core/property';
 
-export interface ServiceItem extends CartItem {
+export interface ServiceItem {
   id: number;
   name: string;
   price: number;
@@ -49,16 +48,14 @@ export interface BannerItem {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, AsyncPipe],
+  imports: [CommonModule],
   templateUrl: './home.html',
   styleUrl: './home.scss'
 })
 export class Home implements OnInit, OnDestroy {
   private router = inject(Router);
-  private cartService = inject(CartService);
   private propertyService = inject(PropertyService);
 
-  cart$ = this.cartService.cart$;
   searchQuery = '';
 
   // Banners Carousel
@@ -296,20 +293,8 @@ export class Home implements OnInit, OnDestroy {
     this.selectedCategory = category;
   }
 
-  addToCart(item: ServiceItem) {
-    if (this.cartService.isInCart(item.id)) {
-      this.cartService.removeItem(item.id);
-    } else {
-      this.cartService.addItem(item);
-    }
-  }
-
-  isInCart(id: number): boolean {
-    return this.cartService.isInCart(id);
-  }
-
-  goToCart() {
-    this.router.navigateByUrl('/cart');
+  scrollToServices() {
+    document.getElementById('servicesSection')?.scrollIntoView({ behavior: 'smooth' });
   }
 
   goToProfile() {

@@ -731,3 +731,92 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+.svc-display-card {
+  cursor: pointer;
+}
+
+/* PAY YOUR RENT BANNER CARD */
+.rent-banner-card {
+  margin-top: 18px;
+  background: linear-gradient(120deg, #fff5ee 0%, #ffe8d6 65%, #fff7f0 100%);
+  border: 1.5px solid rgba(255, 107, 0, 0.22);
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-shadow: 0 6px 18px rgba(255, 107, 0, 0.08);
+}
+
+.rent-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.rent-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(255, 107, 0, 0.28);
+
+  .icon {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+  }
+}
+
+.rent-banner-text {
+  min-width: 0;
+}
+
+.rent-eyebrow {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.rent-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.rent-sub {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.rent-status-pill {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .rent-banner-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

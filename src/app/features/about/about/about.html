@@ -1,0 +1,38 @@
+<div class="about-page page-animate">
+  <header class="about-topbar">
+    <button type="button" class="back-circle" (click)="goBack()" aria-label="Go back">
+      <svg class="icon" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <h1 class="about-header-title">About Us</h1>
+    <div class="header-spacer"></div>
+  </header>
+
+  <div class="about-content">
+    <div class="about-logo-ring">
+      <div class="about-logo-circle">
+        <img src="assets/hometain-logo.png" alt="Hometain" class="about-logo-img">
+      </div>
+    </div>
+
+    <h2 class="company-name">Hometain Property Management Services Private Limited</h2>
+
+    <p class="company-desc">
+      Hometain helps customers manage properties and book reliable home services.
+    </p>
+
+    <div class="contact-card">
+      <div class="contact-row">
+        <div class="contact-label">Phone Number</div>
+        <!-- TODO: Update phoneNumber in about.ts -->
+        <div class="contact-value">{{ phoneNumber }}</div>
+      </div>
+
+      <div class="contact-divider"></div>
+
+      <div class="contact-row">
+        <div class="contact-label">Email</div>
+        <a class="contact-value contact-link" [href]="'mailto:' + email">{{ email }}</a>
+      </div>
+    </div>
+  </div>
+</div>

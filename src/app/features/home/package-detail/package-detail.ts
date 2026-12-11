@@ -1,7 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CartService } from '../../../core/cart';
 
 const ALL_PACKAGES = [
   { id: 25, name: 'Basic Home Care', price: 1299, duration: '3 hrs',
@@ -57,27 +56,12 @@ export class PackageDetail implements OnInit {
 
   private route = inject(ActivatedRoute);
   private router = inject(Router);
-  private cartService = inject(CartService);
 
   package: any = null;
 
   ngOnInit() {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     this.package = ALL_PACKAGES.find(p => p.id === id);
-  }
-
-  isInCart(): boolean {
-    return this.package ? this.cartService.isInCart(this.package.id) : false;
-  }
-
-  addToCart() {
-    if (this.package) {
-      if (this.cartService.isInCart(this.package.id)) {
-        this.cartService.removeItem(this.package.id);
-      } else {
-        this.cartService.addItem(this.package);
-      }
-    }
   }
 
   goBack() {

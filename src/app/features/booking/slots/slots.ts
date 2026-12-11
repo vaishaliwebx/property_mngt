@@ -1,7 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
-import { CartService } from '../../../core/cart';
 
 @Component({
   selector: 'app-slots',
@@ -13,7 +12,6 @@ import { CartService } from '../../../core/cart';
 export class Slots {
 
   private router = inject(Router);
-  private cartService = inject(CartService);
 
   today = new Date();
 
@@ -57,7 +55,7 @@ export class Slots {
   }
 
   getTotal(): number {
-    return this.cartService.getTotal();
+    return 0;
   }
 
   getDayName(date: Date): string {

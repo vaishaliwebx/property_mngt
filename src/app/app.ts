@@ -1,21 +1,18 @@
 import { Component, inject } from '@angular/core';
 import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
-import { CommonModule, AsyncPipe } from '@angular/common';
-import { CartService } from './core/cart';
+import { CommonModule } from '@angular/common';
 import { filter } from 'rxjs';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, CommonModule, AsyncPipe],
+  imports: [RouterOutlet, CommonModule],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
   private router = inject(Router);
-  private cartService = inject(CartService);
 
-  cart$ = this.cartService.cart$;
   currentRoute = '';
   railClosed = false;
 

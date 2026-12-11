@@ -47,20 +47,6 @@
     </div>
   </div>
 
-  <div class="detail-footer">
-    <div class="footer-buttons">
-      <button class="btn-secondary" (click)="goToCart()">
-        🛒 Go to Cart
-      </button>
-      <button
-        class="btn-primary"
-        [class.added]="isInCart()"
-        (click)="addToCart()">
-        {{ isInCart() ? '✓ Remove from Cart' : 'Add to Cart' }}
-      </button>
-    </div>
-  </div>
-
 </div>
 
 <div class="not-found" *ngIf="!service">

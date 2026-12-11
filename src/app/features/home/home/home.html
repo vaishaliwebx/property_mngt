@@ -11,11 +11,7 @@
       </div>
     </div>
     <div class="topbar-actions">
-      <button class="circle-btn" (click)="goToCart()">
-        <svg class="icon" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.4 12.2a2 2 0 002 1.8h8.6a2 2 0 002-1.6L22 8H6"/></svg>
-        <span class="dot" *ngIf="(cart$ | async)?.length"></span>
-      </button>
-      <button class="circle-btn" (click)="goToProfile()">
+      <button class="circle-btn" (click)="goToProfile()" title="Profile">
         <span class="user-initial">{{ userInitial }}</span>
       </button>
     </div>
@@ -33,7 +29,7 @@
             </div>
             <div class="hero-title">{{ b.title }}</div>
             <div class="hero-subtitle">{{ b.subtitle }}</div>
-            <button class="hero-cta" (click)="goToCart()">
+            <button class="hero-cta" (click)="scrollToServices()">
               {{ b.buttonText }} <svg class="icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </button>
           </div>
@@ -58,6 +54,21 @@
             (click)="setBanner(i)"></span>
     </div>
 
+    <!-- RENT PAYMENT INFO BANNER CARD -->
+    <div class="rent-banner-card">
+      <div class="rent-banner-left">
+        <div class="rent-icon-box">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+        </div>
+        <div class="rent-banner-text">
+          <span class="rent-eyebrow">RENT PAYMENT</span>
+          <div class="rent-title">Pay Your Rent</div>
+          <div class="rent-sub">Convenient monthly rent payment is also available for your properties via UPI, Card &amp; NetBanking.</div>
+        </div>
+      </div>
+      <span class="rent-status-pill">Available</span>
+    </div>
+
     <!-- TOP CATEGORIES GRID -->
     <div class="section">
       <div class="section-head">
@@ -75,12 +86,12 @@
     </div>
 
     <!-- SERVICES FOR SELECTED CATEGORY -->
-    <div class="section">
+    <div class="section" id="servicesSection">
       <div class="section-head">
         <div class="section-title">{{ selectedCategory.name }} Services</div>
       </div>
       <div class="svc-grid">
-        <div *ngFor="let s of selectedCategory.services" class="svc-card">
+        <div *ngFor="let s of selectedCategory.services" class="svc-card svc-display-card" (click)="viewService(s.id)">
           <div class="svc-provider">
             <div class="avatar">{{ getInitials(s.provider) }}</div>
             <div class="name">{{ s.provider || 'Hometain Serviceman' }}</div>
@@ -111,11 +122,6 @@
               {{ s.duration }}
               <span class="dot-sep"></span>
               Min 1 serviceman
-            </div>
-            <div class="svc-foot">
-              <button class="btn-add" [class.added]="isInCart(s.id)" (click)="addToCart(s)">
-                {{ isInCart(s.id) ? '✓ Added' : '+ Add' }}
-              </button>
             </div>
           </div>
         </div>

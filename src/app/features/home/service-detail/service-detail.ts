@@ -1,7 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CartService } from '../../../core/cart';
 
 const ALL_SERVICES = [
   { id: 4, name: 'Flooring services', price: 2000, duration: '2 hrs', category: 'Flooring',
@@ -62,7 +61,6 @@ export class ServiceDetail implements OnInit {
 
   private route = inject(ActivatedRoute);
   private router = inject(Router);
-  private cartService = inject(CartService);
 
   service: any = null;
   workflowSteps = WORKFLOW_STEPS;
@@ -72,25 +70,7 @@ export class ServiceDetail implements OnInit {
     this.service = ALL_SERVICES.find(s => s.id === id);
   }
 
-  isInCart(): boolean {
-    return this.service ? this.cartService.isInCart(this.service.id) : false;
-  }
-
-  addToCart() {
-    if (this.service) {
-      if (this.cartService.isInCart(this.service.id)) {
-        this.cartService.removeItem(this.service.id);
-      } else {
-        this.cartService.addItem(this.service);
-      }
-    }
-  }
-
   goBack() {
     this.router.navigateByUrl('/home');
-  }
-
-  goToCart() {
-    this.router.navigateByUrl('/cart');
   }
 }

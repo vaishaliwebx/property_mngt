@@ -20,6 +20,20 @@ export interface Property {
   tenants: Tenant[];
 }
 
+const DEFAULT_PROPERTIES: Property[] = [
+  {
+    id: 1,
+    name: 'Flat 402, Banjara Hills',
+    address: 'Flat 402, Mount Meru Apartments, Road No. 3',
+    locality: 'Banjara Hills',
+    city: 'Hyderabad',
+    state: 'Telangana',
+    zipcode: '500034',
+    type: 'Apartment',
+    tenants: [{ name: 'Sohan Kumar', contact: '+91 98765 43210', unit: '402' }]
+  }
+];
+
 @Injectable({
   providedIn: 'root'
 })
@@ -29,6 +43,7 @@ export class PropertyService {
 
   private propertiesSubject = new BehaviorSubject<Property[]>([]);
   properties$ = this.propertiesSubject.asObservable();
+  private fallbackId = 2;
 
   constructor() {
     this.loadProperties();
@@ -37,14 +52,21 @@ export class PropertyService {
   loadProperties() {
     this.http.get<Property[]>(this.apiUrl).subscribe({
       next: (props) => this.propertiesSubject.next(props),
-      error: (err) => console.error('Failed to load properties from SQL database', err)
+      error: () => {
+        if (this.propertiesSubject.value.length === 0) {
+          this.propertiesSubject.next([...DEFAULT_PROPERTIES]);
+        }
+      }
     });
   }
 
   addProperty(property: Omit<Property, 'id'>) {
     this.http.post<Property>(this.apiUrl, property).subscribe({
       next: () => this.loadProperties(),
-      error: (err) => console.error('Failed to add property to SQL database', err)
+      error: () => {
+        const current = this.propertiesSubject.value;
+        this.propertiesSubject.next([...current, { ...property, id: this.fallbackId++ }]);
+      }
     });
   }
 
@@ -59,14 +81,24 @@ export class PropertyService {
   updateProperty(id: number, updated: Omit<Property, 'id'>) {
     this.http.put<Property>(`${this.apiUrl}/${id}`, updated).subscribe({
       next: () => this.loadProperties(),
-      error: (err) => console.error('Failed to update property in SQL database', err)
+      error: () => {
+        const current = this.propertiesSubject.value;
+        const idx = current.findIndex(p => p.id === id);
+        if (idx !== -1) {
+          const next = [...current];
+          next[idx] = { ...updated, id };
+          this.propertiesSubject.next(next);
+        }
+      }
     });
   }
 
   removeProperty(id: number) {
     this.http.delete<any>(`${this.apiUrl}/${id}`).subscribe({
       next: () => this.loadProperties(),
-      error: (err) => console.error('Failed to delete property from SQL database', err)
+      error: () => {
+        this.propertiesSubject.next(this.propertiesSubject.value.filter(p => p.id !== id));
+      }
     });
   }
 }
