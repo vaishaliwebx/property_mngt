@@ -629,6 +629,43 @@
 }
 
 /* PACKAGES CAROUSEL */
+.pkg-scroll-wrap {
+  position: relative;
+}
+
+.pkg-nav-btn {
+  position: absolute;
+  top: 46%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(17, 24, 39, 0.55);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.15s ease, transform 0.15s ease;
+
+  &:hover {
+    background: rgba(17, 24, 39, 0.8);
+  }
+
+  &.prev { left: -14px; }
+  &.next { right: -10px; }
+
+  .icon-sm {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.4;
+  }
+}
+
 .pkg-scroll {
   display: flex;
   gap: 14px;

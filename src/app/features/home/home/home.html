@@ -132,11 +132,15 @@
       <div class="section-head">
         <div class="section-title">Service packages</div>
       </div>
-      <div class="pkg-scroll">
-        <div *ngFor="let pkg of servicePackages" 
-             class="pkg-card" 
-             [class.highlighted]="pkg.highlighted" 
-             (click)="viewPackage(pkg.id)">
+      <div class="pkg-scroll-wrap">
+        <button type="button" class="pkg-nav-btn prev" (click)="scrollPackages(-1)" aria-label="Scroll packages left">
+          <svg class="icon-sm" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="pkg-scroll" #pkgScroll>
+          <div *ngFor="let pkg of servicePackages"
+               class="pkg-card"
+               [class.highlighted]="pkg.highlighted"
+               (click)="viewPackage(pkg.id)">
           
           <div class="pkg-card-top">
             <div class="pkg-icon-box">
@@ -161,6 +165,10 @@
             </button>
           </div>
         </div>
+        </div>
+        <button type="button" class="pkg-nav-btn next" (click)="scrollPackages(1)" aria-label="Scroll packages right">
+          <svg class="icon-sm" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
       </div>
     </div>
   </div>

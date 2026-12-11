@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, OnDestroy } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { PropertyService } from '../../../core/property';
@@ -55,6 +55,8 @@ export interface BannerItem {
 export class Home implements OnInit, OnDestroy {
   private router = inject(Router);
   private propertyService = inject(PropertyService);
+
+  @ViewChild('pkgScroll') pkgScrollRef?: ElementRef<HTMLDivElement>;
 
   searchQuery = '';
 
@@ -295,6 +297,13 @@ export class Home implements OnInit, OnDestroy {
 
   scrollToServices() {
     document.getElementById('servicesSection')?.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  scrollPackages(direction: number) {
+    this.pkgScrollRef?.nativeElement.scrollBy({
+      left: direction * 280,
+      behavior: 'smooth'
+    });
   }
 
   goToProfile() {
