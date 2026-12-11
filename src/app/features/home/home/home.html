@@ -73,7 +73,6 @@
     <div class="section">
       <div class="section-head">
         <div class="section-title">Top categories</div>
-        <a class="link-btn">View all</a>
       </div>
       <div class="cat-grid">
         <div *ngFor="let cat of categories" class="cat-item" [class.active]="selectedCategory.id === cat.id" (click)="selectCategory(cat)">
@@ -132,7 +131,6 @@
     <div class="section">
       <div class="section-head">
         <div class="section-title">Service packages</div>
-        <a class="link-btn">View all</a>
       </div>
       <div class="pkg-scroll">
         <div *ngFor="let pkg of servicePackages" 

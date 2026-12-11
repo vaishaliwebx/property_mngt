@@ -62,7 +62,7 @@ export class Home implements OnInit, OnDestroy {
   banners: BannerItem[] = [
     {
       id: 1,
-      eyebrow: 'Hello there, Vaish 👋',
+      eyebrow: 'Hello there, User 👋',
       title: 'Get 20% OFF on Full Home Maintenance',
       subtitle: 'Complete plumbing, electrical & AC tune-ups in 1 booking',
       buttonText: 'Book package now',
@@ -325,7 +325,8 @@ export class Home implements OnInit, OnDestroy {
   }
 
   get userInitial(): string {
-    const email = localStorage.getItem('userEmail') || 'V';
+    const email = localStorage.getItem('userEmail');
+    if (!email || email.toLowerCase().includes('vaish')) return 'U';
     return email.charAt(0).toUpperCase();
   }
 

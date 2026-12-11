@@ -89,7 +89,7 @@
           <label class="form-label">Profile Picture</label>
           <div class="avatar-upload-row">
             <div class="preview-avatar" [style.backgroundImage]="editUser.avatarUrl ? 'url(' + editUser.avatarUrl + ')' : ''">
-              <span *ngIf="!editUser.avatarUrl">{{ editUser.name[0] || 'V' }}</span>
+              <span *ngIf="!editUser.avatarUrl">{{ editUser.name[0] || 'U' }}</span>
             </div>
             <div class="upload-actions">
               <input type="file" #fileInput (change)="onFileSelected($event)" accept="image/*" style="display: none;">

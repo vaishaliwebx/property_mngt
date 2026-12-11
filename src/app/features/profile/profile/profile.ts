@@ -18,8 +18,8 @@ export class Profile implements OnInit {
   private authService = inject(AuthService);
 
   user = {
-    name: 'Vaish',
-    email: 'vaish@example.com',
+    name: 'User',
+    email: 'user@example.com',
     phone: '+91 98765 43210',
     avatarUrl: ''
   };
@@ -37,8 +37,10 @@ export class Profile implements OnInit {
   private toastTimeout: any;
 
   ngOnInit() {
-    this.user.name = localStorage.getItem('userName') || 'Vaish';
-    this.user.email = localStorage.getItem('userEmail') || 'vaish@example.com';
+    const savedName = localStorage.getItem('userName');
+    const savedEmail = localStorage.getItem('userEmail');
+    this.user.name = savedName && !savedName.toLowerCase().includes('vaish') ? savedName : 'User';
+    this.user.email = savedEmail && !savedEmail.toLowerCase().includes('vaish') ? savedEmail : 'user@example.com';
     this.user.phone = localStorage.getItem('userPhone') || '+91 98765 43210';
     this.user.avatarUrl = localStorage.getItem('userAvatarUrl') || '';
   }
